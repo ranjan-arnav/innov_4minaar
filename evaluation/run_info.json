@@ -1,0 +1,29 @@
+{
+ "n_params": 1720574976,
+ "base_model": "models/qwen3-1.7b",
+ "adapter": "runs/official/exp5-r16-residual/adapter",
+ "weight_sha256": {
+  "models/qwen3-1.7b\\model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+  "models/qwen3-1.7b\\model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+  "runs/official/exp5-r16-residual/adapter\\adapter_model.safetensors": "eccdd278ff4f20444828b3020f395603fe3721f7548b81790250196a77f584ac"
+ },
+ "n_puzzles": 1000,
+ "n_answered": 1000,
+ "retry_empty": false,
+ "long_fallback": false,
+ "max_new_tokens": 1000,
+ "mean_generated_tokens": 166.11,
+ "replicas": 1,
+ "gpus": [
+  "NVIDIA GeForce RTX 4050 Laptop GPU"
+ ],
+ "initial_batch_size": 14,
+ "cuda_memory_fraction": 0.88,
+ "peak_cuda_reserved_bytes": [
+  5658116096
+ ],
+ "torch": "2.8.0+cu128",
+ "transformers": "4.57.3",
+ "python": "3.13.5",
+ "wall_seconds": 2162.7
+}

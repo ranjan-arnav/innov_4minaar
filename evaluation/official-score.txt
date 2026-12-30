@@ -1,0 +1,10 @@
+OBJECTIVE: 0.7180
+  all: 0.7180
+      arith              108/125 = 0.864
+      blood              113/125 = 0.904
+      calendar           70/125 = 0.560
+      coding             58/125 = 0.464
+      direction          124/125 = 0.992
+      scheduling         74/125 = 0.592
+      seating            66/125 = 0.528
+      series             105/125 = 0.840

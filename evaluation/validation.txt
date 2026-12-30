@@ -1,0 +1,3 @@
+rows=1000 expected=1000 empty_answers=0
+generations: 1000 puzzles logged, mean 166.1 generated tokens/puzzle (tie-breaker)
+VALID

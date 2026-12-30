@@ -1,0 +1,49 @@
+{
+  "arguments": {
+    "base": "models\\qwen3-1.7b",
+    "out": "runs\\official\\exp5-r16-residual",
+    "mode": "trace",
+    "thinking": false,
+    "steps": 1400,
+    "accumulation": 4,
+    "max_length": 768,
+    "rank": 16,
+    "learning_rate": 4e-05,
+    "answer_weight": 1.0,
+    "system_prompt": "You are an expert at logic and aptitude puzzles. Solve the puzzle step by step, concisely. Finish with a final line of the form 'ANSWER: <answer>'.",
+    "unquantized": true,
+    "preserve_rank": 8,
+    "cuda_memory_fraction": 0.9,
+    "seed": 27611,
+    "hours": 0.95,
+    "warm_start": "models\\kaggle-exp5-r16-init",
+    "validation": null,
+    "checkpoint_seconds": 600.0,
+    "eval_seconds": 2700,
+    "data": [
+      "runs\\official\\exp5-r16-balanced.jsonl"
+    ]
+  },
+  "base_hashes": {
+    "model-00001-of-00002.safetensors": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+    "model-00002-of-00002.safetensors": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+  },
+  "data_sha256": {
+    "runs\\official\\exp5-r16-balanced.jsonl": "6f43a8bafa66f3f503b184379a9a61056ad411615440f630992ed459e46b1f22"
+  },
+  "examples": 11683,
+  "skipped_examples": 317,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cuda": "12.8",
+  "dtype": "torch.bfloat16",
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.3",
+    "peft": "0.18.0",
+    "bitsandbytes": "0.48.2",
+    "accelerate": "1.16.0"
+  },
+  "warm_start_hashes": {
+    "adapter_model.safetensors": "77c303e7d4bce88a1972694a491b82299820442a1f9c03e974919a92fbb0216e"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "gpu_hours": 0.9504313585555478,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "step": 1336,
+  "peak_gpu_allocated_bytes": 4947098112,
+  "adapter_hashes": {
+    "adapter_model.safetensors": "eccdd278ff4f20444828b3020f395603fe3721f7548b81790250196a77f584ac"
+  }
+}

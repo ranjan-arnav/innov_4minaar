@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.runtime/
+data/
+out/
+reproduction/
+weights/
+*.safetensors
+*.zip
+*.pt
+predictions.csv
+generations.jsonl
+partial-predictions*.jsonl
+.env*

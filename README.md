@@ -30,7 +30,9 @@ Innov 4minaar packages a fine-tuned Qwen3-1.7B checkpoint for eight families of 
 
 The primary checkpoint led the other tested releases by **35 correct answers** over the rank-8 continuation and **38** over the rank-16 residual model. All three were evaluated on the same labeled development puzzles. The hidden-test score has yet to be measured.
 
-**Release files** · [Pinned model release](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b/tree/1ab8eaa78aa18f106e3e19de8a71677749b147d6) · [Weights folder](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b/tree/1ab8eaa78aa18f106e3e19de8a71677749b147d6/weights/base) · [Official score](evaluation/primary/official-score.txt) · [Validator output](evaluation/primary/validation.txt) · [Run metadata](evaluation/primary/run_info.json)
+**Release files** · [Pinned model release](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b/tree/1ab8eaa78aa18f106e3e19de8a71677749b147d6) · [Weights folder](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b/tree/1ab8eaa78aa18f106e3e19de8a71677749b147d6/weights/base) · [Technical report](Technical_Report.pdf) · [Two-minute demo](https://youtu.be/O00jNoWUc_o)
+
+**Evaluation evidence** · [Official score](evaluation/primary/official-score.txt) · [Validator output](evaluation/primary/validation.txt) · [Run metadata](evaluation/primary/run_info.json)
 
 ## System architecture
 
@@ -158,6 +160,8 @@ The primary checkpoint starts from pretrained Qwen3-1.7B. The documented recipe 
 | 2 | 37,678 | More explicit worked solutions for placement, weekday, and coding puzzles |
 | 3 | 26,257 | Additional word-to-number, letter, date, and logic examples based on measured errors |
 
+[Training and data-generation code](training/primary/README.md) · [Training configuration, loss, learning rate, compute, and final hash](logs/README.md)
+
 ### Local rank-8 experiment
 
 We continued training the merged checkpoint with rank-8 LoRA on 25,469 official training examples in 6,368 optimizer steps on an RTX 4050 Laptop GPU. The continuation targeted direction, blood relations, and series. It improved in all three families and scored 72.1% overall, so the primary checkpoint remains the default. [Training settings and results](releases/qwen17b-r8/README.md)
@@ -173,8 +177,9 @@ We continued training the merged checkpoint with rank-8 LoRA on 25,469 official 
 ├── requirements.txt
 ├── evaluation/              # Input preparation, scorer, validator, and run records
 │   └── primary/              # Evidence for the 75.6% benchmark
+├── logs/primary/             # Recorded configuration and logs for all three stages
 ├── releases/qwen17b-r8/     # Rank-8 continuation
-└── training/                # Earlier rank-16 training tools
+└── training/primary/         # Primary training and puzzle-generation scripts
 ```
 
 ## Weight manifest

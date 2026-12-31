@@ -1,0 +1,14 @@
+{
+ "gpus": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "processes": 2,
+ "wall_seconds": 8961,
+ "gpu_hours": 4.978,
+ "steps": 821,
+ "train_loss": 0.04225410834118161,
+ "examples": 26257,
+ "dropped_too_long": 0,
+ "adapter_sha256": "b9eb0e05dba6ed87a5529c31e2148cb469cea8893c3d5ba3e693c921db6d5b83"
+}

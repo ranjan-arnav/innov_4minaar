@@ -2,7 +2,7 @@
 
 # Innov 4minaar
 
-### Small Brain, Big Reasoning with Qwen3-1.7B
+### Qwen3-1.7B for Offline Logic and Aptitude Reasoning
 
 **Innov-AI-tion 2027 · Elan & nVision · IIT Hyderabad**
 
@@ -11,13 +11,13 @@
 ![Official dev 75.6%](https://img.shields.io/badge/Official%20dev-75.6%25-13596b?style=flat-square)
 ![Official validator VALID](https://img.shields.io/badge/Validator-VALID-059669?style=flat-square)
 
-[Summary](#executive-summary) · [Architecture](#system-architecture) · [Results](#empirical-results) · [Setup](#execution-commands) · [Training](#training-recipe) · [Weights](#weight-manifest)
+[Summary](#executive-summary) · [Architecture](#system-architecture) · [Results](#empirical-results) · [Setup](#execution-commands) · [Training](#training-and-continuation) · [Weights](#weight-manifest)
 
 </div>
 
 ## Executive summary
 
-Innov 4minaar runs a fine-tuned Qwen3-1.7B model for arithmetic, relationships, calendars, codes, directions, scheduling, seating, and series. The default solver uses the merged checkpoint and generates one answer per puzzle on a single local GPU.
+Innov 4minaar packages a fine-tuned Qwen3-1.7B checkpoint for eight families of logic and aptitude puzzles. The default solver generates one answer per puzzle on a single local GPU. The release includes pinned weights, a SHA-256 verifier, and the exact local evaluation settings.
 
 | Verified metric | Result |
 | --- | ---: |
@@ -30,7 +30,7 @@ Innov 4minaar runs a fine-tuned Qwen3-1.7B model for arithmetic, relationships, 
 
 The primary checkpoint led the other tested releases by **35 correct answers** over the rank-8 continuation and **38** over the rank-16 residual model. All three were evaluated on the same labeled development puzzles. The hidden-test score has yet to be measured.
 
-[Official score](evaluation/primary/official-score.txt) · [Validator output](evaluation/primary/validation.txt) · [Run metadata](evaluation/primary/run_info.json) · [Weight checksum](weight-sha256.txt)
+**Release files** · [Pinned primary weights](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b/tree/e369340df5e70d7adbce3da237914ae55f056a86) · [Official score](evaluation/primary/official-score.txt) · [Validator output](evaluation/primary/validation.txt) · [Run metadata](evaluation/primary/run_info.json)
 
 ## System architecture
 
@@ -102,7 +102,13 @@ python -m pip install -r requirements.txt
 
 ### 2. Place and verify the primary weights
 
-Place the merged version-1 checkpoint and its tokenizer files in `weights/base/`. Match the model file against the checksum below before running inference.
+The primary release is private and requires download access. Download the pinned checkpoint and tokenizer into `weights/base/`, then verify the model file before inference.
+
+```bash
+hf auth login
+hf download ranjan-arnav/innov-4minaar-qwen17b --revision e369340df5e70d7adbce3da237914ae55f056a86 --local-dir weights/base
+python verify_weights.py --weights-dir weights
+```
 
 ```text
 weights/
@@ -113,10 +119,6 @@ weights/
     tokenizer.json
     tokenizer_config.json
     chat_template.jinja
-```
-
-```bash
-python verify_weights.py --weights-dir weights
 ```
 
 ### 3. Run inference offline
@@ -145,9 +147,11 @@ python evaluation/validate.py out/dev/predictions.csv dev-inputs.jsonl out/dev/g
 python evaluation/evaluate.py out/dev/predictions.csv /path/to/dev.jsonl --details
 ```
 
-## Training recipe
+## Training and continuation
 
-The primary checkpoint starts from pretrained Qwen3-1.7B. Its three-stage recipe uses rank-32 LoRA for one epoch per stage and merges the learned weights into the checkpoint after each stage.
+### Primary checkpoint
+
+The primary checkpoint starts from pretrained Qwen3-1.7B. The documented recipe uses rank-32 supervised LoRA for one epoch per stage and merges the learned weights after each stage.
 
 | Stage | Training examples | Focus |
 | --- | ---: | --- |
@@ -155,7 +159,9 @@ The primary checkpoint starts from pretrained Qwen3-1.7B. Its three-stage recipe
 | 2 | 37,678 | More explicit worked solutions for placement, weekday, and coding puzzles |
 | 3 | 26,257 | Additional word-to-number, letter, date, and logic examples based on measured errors |
 
-The separate rank-8 continuation was fine-tuned on 25,469 official training examples in 6,368 optimizer steps. Its training settings, results, and adapter setup are in its [release notes](releases/qwen17b-r8/README.md).
+### Local rank-8 experiment
+
+We continued training the merged checkpoint with rank-8 LoRA on 25,469 official training examples in 6,368 optimizer steps on an RTX 4050 Laptop GPU. The continuation targeted direction, blood relations, and series. It improved in all three families and scored 72.1% overall, so the primary checkpoint remains the default. [Training settings and results](releases/qwen17b-r8/README.md)
 
 ## Repository structure
 
@@ -177,6 +183,7 @@ The separate rank-8 continuation was fine-tuned on 25,469 official training exam
 | Field | Value |
 | --- | --- |
 | Checkpoint | Merged Qwen3-1.7B, version 1 |
+| Hosted revision | `e369340df5e70d7adbce3da237914ae55f056a86` |
 | Weights path | `weights/base/model.safetensors` |
 | Parameters | `1,720,574,976`, with tied parameters counted once |
 | SHA-256 | `91dedd6a2d14d48f5787fcc0481fd83cac4458210289657eb95ba98e54591c6f` |

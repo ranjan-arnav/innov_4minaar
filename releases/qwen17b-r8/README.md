@@ -1,6 +1,6 @@
 # Innov 4minaar Qwen 1.7B Rank 8
 
-This rank-8 LoRA adapter was fine-tuned for short, worked solutions to logic and aptitude puzzles. It uses the published, merged Qwen3-1.7B checkpoint as its frozen starting point. [Starting checkpoint and training recipe](https://github.com/varshinii15/iit-hack-ml/tree/a8d52cf56b99939fa8120454f95690a5fae398d6)
+This rank-8 LoRA adapter was fine-tuned for short, worked solutions to logic and aptitude puzzles. It uses the merged primary Qwen3-1.7B checkpoint as its frozen starting point. [Primary checkpoint setup](../../README.md#2-place-and-verify-the-primary-weights)
 
 ## Official development results
 
@@ -18,7 +18,7 @@ The full pass used 25,469 official training examples and no official dev example
 ## Setup and run
 
 1. Install a CUDA-enabled PyTorch build. The benchmark used Python 3.13.5, PyTorch 2.8.0+cu128, Transformers 5.5.0, PEFT 0.18.0, and Accelerate 1.16.0. Install the Python dependencies with `python -m pip install -r requirements.txt` from this folder.
-2. Follow the starting checkpoint’s **Submitted weights** instructions to obtain its version-1 weights. Place its model and tokenizer files in `weights/base/`. Get `adapter_config.json` and `adapter_model.safetensors` from the [pinned Hugging Face release](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b-r8/tree/9015068ee8beadce2d586a11597b6ceb39086b56) and place them in `weights/adapter/`. This release requires an account with download access.
+2. Place the version-1 primary checkpoint and its tokenizer files in `weights/base/`. Get `adapter_config.json` and `adapter_model.safetensors` from the [pinned Hugging Face release](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b-r8/tree/9015068ee8beadce2d586a11597b6ceb39086b56) and place them in `weights/adapter/`. This release requires an account with download access.
 3. Supply a JSONL file with `id` and `question` fields. Run the solver from this folder.
 
 ```sh

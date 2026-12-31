@@ -15,6 +15,8 @@
 
 </div>
 
+**Additional release:** [Innov 4minaar Qwen 1.7B Rank 8](releases/qwen17b-r8/README.md), evaluated at 72.1% on official dev.
+
 ## Executive summary
 
 Innov 4minaar adapts Qwen3-1.7B to solve aptitude puzzles across eight families. Training adds eight LoRA channels to a prior rank-8 adapter. The inherited channels stay frozen while the new channels learn from difficulty-balanced samples of the official training data. Inference merges the resulting rank-16 adapter into one model and generates one answer per puzzle offline.

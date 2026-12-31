@@ -1,0 +1,24 @@
+Starting checkpoint: 75.60% official objective
+756/1000 correct, 5 blanks
+  arith: 107/125
+  blood: 93/125
+  calendar: 94/125
+  coding: 95/125
+  direction: 99/125
+  scheduling: 82/125
+  seating: 95/125
+  series: 91/125
+Innov 4minaar Qwen 1.7B Rank 8: 72.10% official objective
+721/1000 correct, 2 blanks
+  arith: 108/125
+  blood: 108/125
+  calendar: 75/125
+  coding: 69/125
+  direction: 121/125
+  scheduling: 75/125
+  seating: 60/125
+  series: 105/125
+
+rows=1000 expected=1000 empty_answers=2
+generations: 1000 puzzles logged, mean 163.6 generated tokens/puzzle (tie-breaker)
+VALID

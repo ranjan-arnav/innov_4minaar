@@ -30,7 +30,7 @@ Innov 4minaar packages a fine-tuned Qwen3-1.7B checkpoint for eight families of 
 
 The primary checkpoint led the other tested releases by **35 correct answers** over the rank-8 continuation and **38** over the rank-16 residual model. All three were evaluated on the same labeled development puzzles. The hidden-test score has yet to be measured.
 
-**Release files** · [Pinned primary weights](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b/tree/e369340df5e70d7adbce3da237914ae55f056a86) · [Official score](evaluation/primary/official-score.txt) · [Validator output](evaluation/primary/validation.txt) · [Run metadata](evaluation/primary/run_info.json)
+**Release files** · [Pinned model release](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b/tree/1ab8eaa78aa18f106e3e19de8a71677749b147d6) · [Weights folder](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b/tree/1ab8eaa78aa18f106e3e19de8a71677749b147d6/weights/base) · [Official score](evaluation/primary/official-score.txt) · [Validator output](evaluation/primary/validation.txt) · [Run metadata](evaluation/primary/run_info.json)
 
 ## System architecture
 
@@ -102,11 +102,10 @@ python -m pip install -r requirements.txt
 
 ### 2. Place and verify the primary weights
 
-The primary release is private and requires download access. Download the pinned checkpoint and tokenizer into `weights/base/`, then verify the model file before inference.
+The public model release includes the merged checkpoint and tokenizer under `weights/base/`. Run the download command from the repository root to reproduce that layout, then verify the model file before inference.
 
 ```bash
-hf auth login
-hf download ranjan-arnav/innov-4minaar-qwen17b --revision e369340df5e70d7adbce3da237914ae55f056a86 --local-dir weights/base
+hf download ranjan-arnav/innov-4minaar-qwen17b --revision 1ab8eaa78aa18f106e3e19de8a71677749b147d6 --include "weights/base/*" --local-dir .
 python verify_weights.py --weights-dir weights
 ```
 
@@ -183,7 +182,7 @@ We continued training the merged checkpoint with rank-8 LoRA on 25,469 official 
 | Field | Value |
 | --- | --- |
 | Checkpoint | Merged Qwen3-1.7B, version 1 |
-| Hosted revision | `e369340df5e70d7adbce3da237914ae55f056a86` |
+| Hosted revision | `1ab8eaa78aa18f106e3e19de8a71677749b147d6` |
 | Weights path | `weights/base/model.safetensors` |
 | Parameters | `1,720,574,976`, with tied parameters counted once |
 | SHA-256 | `91dedd6a2d14d48f5787fcc0481fd83cac4458210289657eb95ba98e54591c6f` |

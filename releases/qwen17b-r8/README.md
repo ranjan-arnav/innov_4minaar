@@ -1,6 +1,6 @@
 # Innov 4minaar Qwen 1.7B Rank 8
 
-Arnav Ranjan fine-tuned a rank-8 LoRA adapter for short, worked solutions to logic and aptitude puzzles. The frozen starting point was the published, merged Qwen3-1.7B checkpoint documented by Mythili D, Srivarshini G, and Subhasree LK. [Starting checkpoint and training documentation](https://github.com/varshinii15/iit-hack-ml/tree/a8d52cf56b99939fa8120454f95690a5fae398d6)
+This rank-8 LoRA adapter was fine-tuned for short, worked solutions to logic and aptitude puzzles. It uses the published, merged Qwen3-1.7B checkpoint as its frozen starting point. [Starting checkpoint and training recipe](https://github.com/varshinii15/iit-hack-ml/tree/a8d52cf56b99939fa8120454f95690a5fae398d6)
 
 ## Official development results
 

@@ -18,7 +18,7 @@ The full pass used 25,469 official training examples and no official dev example
 ## Setup and run
 
 1. Install a CUDA-enabled PyTorch build. The benchmark used Python 3.13.5, PyTorch 2.8.0+cu128, Transformers 5.5.0, PEFT 0.18.0, and Accelerate 1.16.0. Install the Python dependencies with `python -m pip install -r requirements.txt` from this folder.
-2. Follow the starting checkpoint’s **Submitted weights** instructions to obtain its version-1 weights. Place its model and tokenizer files in `weights/base/`. Obtain the new adapter from the model release and place `adapter_config.json` and `adapter_model.safetensors` in `weights/adapter/`.
+2. Follow the starting checkpoint’s **Submitted weights** instructions to obtain its version-1 weights. Place its model and tokenizer files in `weights/base/`. Get `adapter_config.json` and `adapter_model.safetensors` from the [pinned Hugging Face release](https://huggingface.co/ranjan-arnav/innov-4minaar-qwen17b-r8/tree/9015068ee8beadce2d586a11597b6ceb39086b56) and place them in `weights/adapter/`. This release requires an account with download access.
 3. Supply a JSONL file with `id` and `question` fields. Run the solver from this folder.
 
 ```sh
